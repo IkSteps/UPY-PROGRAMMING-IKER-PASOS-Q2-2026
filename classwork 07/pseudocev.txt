@@ -1,0 +1,40 @@
+START
+    // VARIABLE INITIALIZATION
+    suma <- 0
+    multiplicator <- 2
+    moduler <- 11
+    
+    // INPUT
+    Print "Please, enter the rol: "
+    Get from user rol
+    
+    // PROCESS
+    rol_inverted <- InvertText(rol)
+    Print "Rol inverted: ", rol_inverted
+    
+    // Loop to process each digit of the inverted rol
+    For Each digito In rol_inverted Do
+        number <- ConvertToInt(digito)
+        product <- number * multiplicator
+        suma <- suma + product
+        
+        Print number, "*", multiplicator, "=", product
+        
+        multiplicator <- multiplicator + 1
+        
+        If multiplicator > 7 Then
+            multiplicator <- 2
+        EndIf
+    EndFor
+    
+    Print "Total: ", suma
+    
+    module <- suma MOD moduler
+    Print "Module: ", module
+    
+    substraction <- moduler - module
+    Print moduler, "-", module, "=", substraction
+    
+    verificator_number <- ConvertToInt(rol) - substraction
+    Print "Verificator number is: ", verificator_number
+END
