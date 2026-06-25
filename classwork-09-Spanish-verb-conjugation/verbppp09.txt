@@ -1,0 +1,50 @@
+#INPUT
+
+    Definir verbo, raiz, tipoVerbo Como Cadena
+    Definir pronombres[6], terminaciones[6] Como Cadena
+    Definir indice Como Entero
+#PROCESS
+    Escribir "Ingrese un verbo en infinitivo: "
+    Leer verbo
+
+    pronombres[0] <- "yo"
+    pronombres[1] <- "tú"
+    pronombres[2] <- "él"
+    pronombres[3] <- "nosotros"
+    pronombres[4] <- "vosotros"
+    pronombres[5] <- "ellos"
+
+    raiz <- Subcadena(verbo, 0, Longitud(verbo) - 2)
+    tipoVerbo <- Subcadena(verbo, Longitud(verbo) - 2, 2)
+
+    Segun tipoVerbo Hacer
+
+        "ar":
+            terminaciones[0] <- "o"
+            terminaciones[1] <- "as"
+            terminaciones[2] <- "a"
+            terminaciones[3] <- "amos"
+            terminaciones[4] <- "áis"
+            terminaciones[5] <- "an"
+
+        "er":
+            terminaciones[0] <- "o"
+            terminaciones[1] <- "es"
+            terminaciones[2] <- "e"
+            terminaciones[3] <- "emos"
+            terminaciones[4] <- "éis"
+            terminaciones[5] <- "en"
+
+        "ir":
+            terminaciones[0] <- "o"
+            terminaciones[1] <- "es"
+            terminaciones[2] <- "e"
+            terminaciones[3] <- "imos"
+            terminaciones[4] <- "ís"
+            terminaciones[5] <- "en"
+
+    FinSegun
+#OUTPUT
+    Para indice <- 0 Hasta 5 Hacer
+        Escribir pronombres[indice], " ", raiz, terminaciones[indice]
+    FinPara
