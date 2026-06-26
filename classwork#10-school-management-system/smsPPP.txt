@@ -1,0 +1,140 @@
+INICIO
+
+    DEFINIR usuarios COMO diccionario
+    DEFINIR materias COMO lista/tupla
+    DEFINIR notas COMO diccionario
+
+    # LOGIN
+    WHILE verdadero HACER
+
+        LEER usuario
+        LEER contraseña
+
+        IF usuario EXISTE EN usuarios AND contraseña ES CORRECTA THEN
+            IMPRIMIR "Bienvenido " + nombre del usuario
+            SALIR DEL BUCLE
+        ELSE
+            IMPRIMIR "Usuario y/o contraseña incorrectos"
+        END IF
+
+    END WHILE
+
+    rol ← usuarios[usuario]["rol"]
+
+    # ROL ESTUDIANTE
+    IF rol == "student" THEN
+
+        IMPRIMIR "Boleta de " + nombre del usuario
+
+        aprobadas ← conjunto vacío
+
+        FOR EACH materia IN materias DO
+
+            calificacion ← notas[usuario][materia]
+            IMPRIMIR materia + ": " + calificacion
+
+            IF calificacion >= 8 THEN
+                AÑADIR materia A aprobadas
+            END IF
+
+        END FOR
+
+        pendientes ← materias MENOS aprobadas
+
+        IMPRIMIR aprobadas
+        IMPRIMIR pendientes
+
+
+    # ROL PROFESOR
+    ELSE IF rol == "professor" THEN
+
+        IMPRIMIR "Lista de alumnos"
+
+        FOR EACH persona IN usuarios DO
+            IF usuarios[persona]["rol"] == "student" THEN
+                IMPRIMIR persona + nombre
+            END IF
+        END FOR
+
+        LEER alumno
+
+        IF alumno EXISTE EN notas THEN
+
+            IMPRIMIR materias
+
+            LEER materia
+
+            IF materia EXISTE EN materias THEN
+
+                WHILE verdadero DO
+
+                    LEER nueva_calificacion
+
+                    IF nueva_calificacion < 0 OR > 10 THEN
+                        IMPRIMIR "Error rango"
+                        CONTINUE
+                    END IF
+
+                    IMPRIMIR "Confirmar guardado (s/n)"
+                    LEER confirmacion
+
+                    IF confirmacion == "s" THEN
+                        ACTUALIZAR notas[alumno][materia]
+                        IMPRIMIR "Actualizado"
+                        BREAK
+                    ELSE IF confirmacion == "n" THEN
+                        IMPRIMIR "Ingrese nuevamente"
+                    ELSE
+                        IMPRIMIR "Opción inválida"
+                    END IF
+
+                END WHILE
+
+            ELSE
+                IMPRIMIR "Materia no existe"
+            END IF
+
+        ELSE
+            IMPRIMIR "Alumno no existe"
+        END IF
+
+
+    # ROL COORDINADOR
+    ELSE IF rol == "coordinator" THEN
+
+        IMPRIMIR "REPORTE DEL COORDINADOR"
+
+        # PROFESORES
+        IMPRIMIR "PROFESORES"
+
+        FOR EACH persona IN usuarios DO
+            IF rol de persona == "professor" THEN
+                IMPRIMIR usuario y nombre
+            END IF
+        END FOR
+
+        # MATERIAS
+        IMPRIMIR "MATERIAS"
+
+        FOR EACH materia IN materias DO
+            IMPRIMIR materia
+        END FOR
+
+        # CALIFICACIONES
+        IMPRIMIR "CALIFICACIONES"
+
+        IMPRIMIR encabezado tabla
+
+        FOR EACH alumno IN notas DO
+
+            IMPRIMIR nombre alumno
+
+            FOR EACH materia IN materias DO
+                IMPRIMIR calificacion
+            END FOR
+
+        END FOR
+
+    END IF
+
+FIN
