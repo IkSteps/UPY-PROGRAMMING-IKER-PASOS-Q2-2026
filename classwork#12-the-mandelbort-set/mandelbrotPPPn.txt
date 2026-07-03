@@ -1,0 +1,73 @@
+# ==========================
+# INPUT
+# ==========================
+
+IMPORT Image FROM PIL
+
+CREATE empty dictionary config
+
+OPEN "config.txt" FOR reading
+
+FOR EACH line IN config file
+    GET key, value FROM line SPLIT BY "="
+
+    # Store values as float if they contain a decimal point,
+    # otherwise store them as integers.
+    IF value CONTAINS "."
+        SET config[key] TO FLOAT(value)
+    ELSE
+        SET config[key] TO INTEGER(value)
+    END IF
+END FOR
+
+CLOSE config file
+
+OPEN "clase.csv" FOR reading
+
+READ ALL lines FROM CSV file INTO datos
+
+CLOSE CSV file
+
+
+# ==========================
+# PROCESS
+# ==========================
+
+GET alto, ancho, max_iter FROM config
+
+# Create a new image using the HSV color model.
+CREATE image WITH mode "HSV" AND size (ancho, alto)
+
+# Remove the header row from the CSV data.
+REMOVE first element FROM datos
+
+FOR EACH dato IN datos
+
+    GET fila, columna, iteraciones
+    FROM dato SPLIT BY ","
+
+    # Set brightness based on the number of iterations.
+    IF iteraciones IS EQUAL TO max_iter
+        SET brillo TO 0
+    ELSE
+        SET brillo TO (iteraciones / max_iter) * 255
+    END IF
+
+    # Assign the HSV color to the corresponding pixel.
+    SET pixel AT (columna, fila)
+    TO (brillo, 255, 255)
+
+END FOR
+
+# Convert the image from HSV to RGB.
+CONVERT image TO RGB
+
+# Save the generated image.
+SAVE image AS "mandelbrot-clase#2.png"
+
+
+# ==========================
+# OUTPUT
+# ==========================
+
+DISPLAY "DONE"
