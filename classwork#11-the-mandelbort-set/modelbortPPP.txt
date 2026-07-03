@@ -1,0 +1,96 @@
+# =========================
+# INPUT
+# =========================
+
+# Create a dictionary to store the configuration values
+INITIALIZE config AS empty dictionary
+
+# Open the configuration file in read mode
+OPEN "config.txt" FOR READ
+
+# Read and ignore the first line (header)
+READ first line FROM config.txt
+
+# Read each remaining line in the file
+FOR EACH line IN config.txt
+
+    # Split the line into a key and a value using "="
+    GET key, value FROM line SPLIT BY "="
+
+    # Store the value as a floating-point number in the dictionary
+    STORE key AND FLOAT(value) IN config
+
+END FOR
+
+# Close the configuration file
+CLOSE config.txt
+
+
+# =========================
+# PROCESS
+# =========================
+
+# Convert the required configuration values to integers
+SET width FROM INTEGER(config["ancho"])
+SET height FROM INTEGER(config["alto"])
+SET maxIterations FROM INTEGER(config["max_iter"])
+
+# Open the output CSV file
+OPEN "clase.csv" FOR WRITE
+
+# Write the header into the CSV file
+WRITE "fila,columna,iteraciones" TO clase.csv
+
+# Loop through every row of the image
+FOR row FROM 0 TO height - 1
+
+    # Loop through every column of the image
+    FOR column FROM 0 TO width - 1
+
+        # Calculate the real coordinate for the current point
+        SET realValue FROM config["real_min"] +
+            (column / width) *
+            (config["real_max"] - config["real_min"])
+
+        # Calculate the imaginary coordinate for the current point
+        SET imaginaryValue FROM config["imag_min"] +
+            (row / height) *
+            (config["imag_max"] - config["imag_min"])
+
+        # Create the complex number c
+        SET c FROM COMPLEX(realValue, imaginaryValue)
+
+        # Initialize z at the origin of the complex plane
+        SET z FROM 0 + 0i
+
+        # Initialize the iteration counter
+        SET iterations FROM 0
+
+        # Repeat until the point escapes or the maximum number of iterations is reached
+        WHILE ABS(z) <= 2 AND iterations < maxIterations
+
+            # Apply the Mandelbrot iteration formula
+            SET z FROM (z × z) + c
+
+            # Increase the iteration counter
+            SET iterations FROM iterations + 1
+
+        END WHILE
+
+        # Save the row, column, and iteration count into the CSV file
+        WRITE row, column, iterations TO clase.csv
+
+    END FOR
+
+END FOR
+
+# Close the output file
+CLOSE clase.csv
+
+
+# =========================
+# OUTPUT
+# =========================
+
+# Display a message indicating that the process has finished
+DISPLAY "Done"
