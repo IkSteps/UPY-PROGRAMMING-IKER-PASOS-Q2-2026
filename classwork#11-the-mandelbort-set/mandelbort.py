@@ -1,13 +1,14 @@
 config = {}
 
 archivo = open("config.txt", 'r')
-archivo.readline()
+archivo.readline() # QUITA ENCABEZADOS
 
 for linea in archivo:
     clave , valor = linea.strip().split('=')
     config[clave] = float(valor)
 archivo.close()
 
+print(config)
 #parsear los enteros
 ancho, alto, max_iter = int(config["ancho"]), int(config["alto"]), int(config["max_iter"])
 
