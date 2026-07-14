@@ -1,0 +1,44 @@
+# INPUT
+try:
+    verbo = input("Ingrese un verbo en infinitivo: ")
+
+    # Error de espacios al inicio o al final
+    if verbo != verbo.strip():
+        raise ValueError("El verbo no debe tener espacios extra")
+
+    # Error de escribir con mayúsculas
+    if verbo != verbo.lower():
+        raise ValueError("El verbo debe escribirse en minúsculas")
+
+    # Errores de terminación
+    if len(verbo) < 2 or not verbo.isalpha() or verbo[-2:] not in ("ar", "er", "ir"): # el isalpha comprueba si todos los caracteres de una cadena son letras
+        raise ValueError("El verbo debe terminar en ar, er o ir//no debe ser demasiado corto// no debe estar vacío//deben ser letras")
+
+    # PROCESS
+
+    # Lista de pronombres
+    pronombres = ["yo", "tú", "él", "nosotros", "vosotros", "ellos"]
+
+    # Diccionario con las terminaciones según el tipo de verbo
+    terminaciones = {
+        "ar": ["o", "as", "a", "amos", "áis", "an"],
+        "er": ["o", "es", "e", "emos", "éis", "en"],
+        "ir": ["o", "es", "e", "imos", "ís", "en"]
+    }
+
+    # Obtener la raíz del verbo
+    raiz = verbo[:-2]
+
+    # Obtener la terminación
+    tipo_verbo = verbo[-2:]
+
+    # Buscar las terminaciones correspondientes
+    lista_terminaciones = terminaciones[tipo_verbo]
+
+    # OUTPUT
+    for indice, pronombre in enumerate(pronombres):
+        terminacion = lista_terminaciones[indice]
+        print(f"{pronombre} {raiz}{terminacion}")
+
+except ValueError as e:
+    print(e)
