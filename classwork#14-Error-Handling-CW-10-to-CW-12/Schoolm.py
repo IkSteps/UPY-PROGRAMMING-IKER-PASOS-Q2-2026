@@ -147,6 +147,8 @@ if rol == "student":
 
 # ROL PROFESOR
 
+# ROL PROFESOR
+
 elif rol == "professor":
 
     print("\nLista de alumnos:")
@@ -155,9 +157,11 @@ elif rol == "professor":
         if usuarios[alumno]["rol"] == "student":
             print(alumno, "-", usuarios[alumno]["name"])
 
-    alumno = input("\nIngrese el usuario del alumno: ")
+    try:
+        alumno = input("\nIngrese el usuario del alumno: ")
 
-    if alumno in notas:
+        # Provoca KeyError si el alumno no existe
+        notas[alumno]
 
         print("\nMaterias:")
         for materia in materias:
@@ -165,37 +169,44 @@ elif rol == "professor":
 
         materia = input("\nIngrese la materia: ")
 
-        if materia in materias:
+        # Provoca KeyError si la materia no existe
+        notas[alumno][materia]
 
-            while True:
+        while True:
 
+            try:
                 nueva_calificacion = float(input("Ingrese la nueva calificación: "))
 
                 if nueva_calificacion < 0 or nueva_calificacion > 10:
                     print("La calificación debe estar entre 0 y 10.")
                     continue
 
-                print("\nLa nueva calificación será:", nueva_calificacion)
+            except ValueError:
+                print("La calificación debe ser un número.")
+                continue
 
-                confirmar = input("¿Desea guardarla? (s/n): ")
+            print("\nLa nueva calificación será:", nueva_calificacion)
 
-                if confirmar.lower() == "s":
-                    notas[alumno][materia] = nueva_calificacion
-                    print("Calificación actualizada correctamente.")
-                    break
+            confirmar = input("¿Desea guardarla? (s/n): ")
 
-                elif confirmar.lower() == "n":
-                    print("Ingrese nuevamente la calificación.")
+            if confirmar.lower() == "s":
+                notas[alumno][materia] = nueva_calificacion
+                print("Calificación actualizada correctamente.")
+                break
 
-                else:
-                    print("Opción no válida.")
+            elif confirmar.lower() == "n":
+                print("Ingrese nuevamente la calificación.")
 
+            else:
+                print("Opción no válida.")
+
+    except KeyError as e:
+        if str(e).strip("'") == alumno:
+            print("Ese usuario no existe.")
         else:
-            print("La materia no existe.")
+            print("Esa materia no existe.")
 
-    else:
-        print("El alumno no existe.")
-
+    
 
 # ROL COORDINADOR (ARREGLADO)
 

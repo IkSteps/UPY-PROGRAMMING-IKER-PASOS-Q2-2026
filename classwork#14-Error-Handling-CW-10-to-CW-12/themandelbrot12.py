@@ -1,34 +1,57 @@
+import sys
 from PIL import Image
 
 config = {}
 
-archivo = open("config.txt", 'r')
+try:
+    with open("config12.txt", "r") as archivo:
+        archivo.readline()
 
-for linea in archivo:
-    clave, valor = linea.strip().split("=")
-    config[clave] = float(valor) if "." in valor else int(valor)
-archivo.close()
+        for linea in archivo:
+            clave, valor = linea.strip().split("=")
+            config[clave] = float(valor) if "." in valor else int(valor)
+except FileNotFoundError:
+    print("No se encontró el archivo config12.txt")
+    sys.exit(1)
 
+try:
+    with open("clase.csv", "r") as data:
+        datos = data.readlines()
+except FileNotFoundError:
+    print("No se encontró el archivo clase.csv")
+    sys.exit(1)
 
-#print(config)
-with open("clase.csv", 'r') as data:
-    datos = data.readlines() #
+alto = config["alto"]
+ancho = config["ancho"]
+max_iter = config["max_iter"]
 
-alto, ancho, max_iter =config["alto"], config["ancho"], config["max_iter"]
+img = Image.new("L", (ancho, alto))
 
-img = Image.new("HSV", (ancho, alto))
+datos.pop(0)
 
-#QUITAR ENCABEZADOS
-encabezados = datos.pop(0)
+for i, dato in enumerate(datos, start=2):
+    dato = dato.strip()
+    if not dato:
+        continue
 
-#print(encabezados)
-for dato in datos:
-    fila, columna, iteraciones = map(int, dato.strip().split(","))
-    brillo = 0 if (iteraciones == max_iter) else int((iteraciones / max_iter) * 255)
-    #putpixel necetia tuplas, la primera me indica la posición y la segunda el color
-    img.putpixel((columna, fila), (brillo, 255, 255))
-    
-img_rgb = img.convert('RGB')
-img_rgb.save("mandelbrot-clase#2.png")
+    try:
+        fila, columna, iteraciones = map(int, dato.split(","))
+    except ValueError:
+        print(f"El archivo clase.csv está mal formado en la línea {i}: '{dato}'")
+        sys.exit(1)
+
+    brillo = 0 if iteraciones == max_iter else int((iteraciones / max_iter) * 255)
+
+    try:
+        img.putpixel((columna, fila), brillo)
+    except IndexError:
+        print(
+            f"El archivo clase.csv no es consistente con el ancho/alto de "
+            f"config12.txt (fila={fila}, columna={columna} fuera de rango "
+            f"para una imagen de {ancho}x{alto})"
+        )
+        sys.exit(1)
+
+img.save("mandelbrot.png")
 
 print("DONE")
