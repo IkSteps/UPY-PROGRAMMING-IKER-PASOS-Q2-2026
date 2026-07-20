@@ -1,0 +1,120 @@
+1. draw_bars()
+INPUT
+Get numbers
+Get selected
+PROCESS
+Clear the drawing window.
+Read the size of the list.
+Calculate the width of each bar.
+Repeat for every number.
+Calculate the x position.
+Check whether the bar is selected.
+Set the bar color.
+Draw the bar.
+Show the drawing.
+OUTPUT
+Display the list as vertical bars.
+
+===================================
+
+2. bubble_sort()
+INPUT
+Get numbers
+PROCESS
+Read the length of the list.
+Repeat for each pass.
+Compare adjacent elements.
+If the left element is greater than the right element:
+Swap both elements.
+Continue until the list is ordered.
+OUTPUT
+Return the sorted list.
+
+===================================
+
+3. bubble_sort_animated()
+INPUT
+Get numbers
+PROCESS
+Set the drawing scale.
+Read the length of the list.
+Repeat each pass.
+Compare adjacent elements.
+Draw the compared bars.
+Swap elements if necessary.
+Draw the updated list.
+Stop if no swaps occur.
+Draw the final sorted list.
+OUTPUT
+Display the Bubble Sort animation.
+Return the sorted list.
+
+===================================
+
+4. insertion_sort()
+INPUT
+Get numbers
+PROCESS
+Read the length of the list.
+Repeat from the second element.
+Save the current value.
+Compare it with previous elements.
+Shift larger elements to the right.
+Insert the value into its correct position.
+OUTPUT
+Return the sorted list.
+
+===================================
+
+5. insertion_sort_animated()
+INPUT
+Get numbers
+PROCESS
+Set the drawing scale.
+Read the length of the list.
+Repeat from the second element.
+Save the current value.
+Compare with previous elements.
+Draw the current movement.
+Shift larger elements.
+Insert the value in its correct position.
+Draw the updated list.
+Draw the final sorted list.
+OUTPUT
+Display the Insertion Sort animation.
+Return the sorted list.
+
+===================================
+
+6. selection_sort()
+INPUT
+Get numbers
+PROCESS
+Read the length of the list.
+Repeat for every position.
+Assume the current position contains the minimum value.
+Compare with the remaining elements.
+Update the minimum position.
+Swap the minimum value with the current position.
+OUTPUT
+Return the sorted list.
+
+===================================
+
+7. selection_sort_animated()
+INPUT
+Get numbers
+PROCESS
+Set the drawing scale.
+Read the length of the list.
+Repeat for every position.
+Assume the current position contains the minimum value.
+Draw the compared bars.
+Compare the remaining elements.
+Update the minimum position.
+Swap the elements.
+Draw the updated list.
+Draw the final sorted list.
+OUTPUT
+Display the Selection Sort animation.
+Return the sorted list.
