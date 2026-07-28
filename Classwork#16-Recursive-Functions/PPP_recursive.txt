@@ -1,0 +1,220 @@
+#RECURSIVA
+
+Function recursiva(n)
+
+    Try
+
+        If n is not an integer
+            Display "Error"
+            Return
+        End If
+
+        If n < 0
+            Display "Error"
+            Return
+        End If
+
+        If n = 0
+            Return "Done!"
+        Else
+            Display n
+            Return recursiva(n - 1)
+        End If
+
+    Catch error
+        Display error message
+
+End Function
+
+FinFunción
+
+=================================
+
+#FIBONACCI
+
+Function fibonacci(n)
+
+    Try
+
+        If n is not an integer
+            Display "Error"
+            Return
+        End If
+
+        If n < 0
+            Display "Error"
+            Return
+        End If
+
+        If n = 0 OR n = 1
+            Return n
+        Else
+            Return fibonacci(n - 1) + fibonacci(n - 2)
+        End If
+
+    Catch error
+        Display error message
+
+End Function
+
+===================================
+
+#FACTORIAL
+
+Function factorial(n)
+
+    Try
+
+        If n is not an integer
+            Display "Error"
+            Return
+        End If
+
+        If n < 0
+            Display "Error"
+            Return
+        End If
+
+        If n = 0 OR n = 1
+            Return 1
+        Else
+            Return n * factorial(n - 1)
+        End If
+
+    Catch error
+        Display error message
+
+End Function
+
+===============================
+
+#RECURSIVE MULTIPLICATION
+
+Function multiplicacion_recursiva(n, m)
+
+    Try
+
+        If n or m are not integers
+            Display "Error"
+            Return
+        End If
+
+        If m < 0
+            Display "Error"
+            Return
+        End If
+
+        If m = 0
+            Return 0
+        Else
+            Return n + multiplicacion_recursiva(n, m - 1)
+        End If
+
+    Catch error
+        Display error message
+
+End Function
+
+============================
+
+#RECURSIVE DIVISON
+
+Function division_entera_recursiva(dividend, divisor)
+
+    Try
+
+        If the inputs are not integers
+            Display "Error"
+            Return
+        End If
+
+        If divisor = 0
+            Display "Error"
+            Return
+        End If
+
+        If dividend or divisor is negative
+            Display "Error"
+            Return
+        End If
+
+        If dividend < divisor
+            Return 0
+        Else
+            Return 1 + division_entera_recursiva(dividend - divisor, divisor)
+        End If
+
+    Catch error
+        Display error message
+
+End Function
+
+====================================
+
+#POTENTIATION
+
+Function potencia_recursiva(base, exponent)
+
+    Try
+
+        If base is not numeric
+            Display "Error"
+            Return
+        End If
+
+        If exponent is not an integer
+            Display "Error"
+            Return
+        End If
+
+        If exponent < 0
+            Display "Error"
+            Return
+        End If
+
+        If exponent = 0
+            Return 1
+        Else
+            Return base * potencia_recursiva(base, exponent - 1)
+        End If
+
+    Catch error
+        Display error message
+
+End Function
+
+================================
+
+#SERIE
+
+Function serie_collatz(n)
+
+    Try
+
+        If n is not an integer
+            Display "Error"
+            Return
+        End If
+
+        If n <= 0
+            Display "Error"
+            Return
+        End If
+
+        If n = 1
+            Display "END!"
+            Return
+        End If
+
+        If n is even
+            Display n / 2
+            Return serie_collatz(n / 2)
+        Else
+            Display 3 * n + 1
+            Return serie_collatz(3 * n + 1)
+        End If
+
+    Catch error
+        Display error message
+
+End Function
